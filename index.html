@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXO 엓페스 취향표</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: #fafafa;
+    color: #222;
+    margin: 0;
+    padding: 20px 12px 40px;
+    text-align: center;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 14px;
+  }
+  .legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .legend-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1.5px solid #ddd;
+    background: #fff;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: #333;
+    transition: all 0.12s;
+  }
+  .legend-btn.active {
+    border-color: #222;
+    font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  }
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.12);
+    display: inline-block;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    margin: 0 auto;
+  }
+  table {
+    border-collapse: collapse;
+    margin: 0 auto;
+    width: 100%;
+    min-width: 560px;
+  }
+  th, td {
+    border: 1px solid #ececec;
+    min-width: 48px;
+    height: 40px;
+    padding: 2px 4px;
+    font-size: 0.78rem;
+    user-select: none;
+    text-align: center;
+  }
+  th {
+    background: #f5f6f8;
+    font-weight: 700;
+    color: #222;
+    cursor: pointer;
+  }
+  th:hover {
+    background: #ebedf0;
+  }
+  th.corner {
+    cursor: default;
+    font-size: 0.68rem;
+    color: #888;
+    font-weight: 500;
+  }
+  th.corner:hover {
+    background: #f5f6f8;
+  }
+  td.cell {
+    cursor: pointer;
+    color: #333;
+    font-weight: 500;
+    transition: background-color 0.1s;
+  }
+  td.disabled {
+    background: #f1f2f4 !important;
+    cursor: default;
+    color: transparent;
+  }
+  .actions {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .action-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #222;
+    color: #fff;
+  }
+  .action-btn.secondary {
+    background: #e9ecef;
+    color: #333;
+  }
+  .exclude-section {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px dashed #e0e0e0;
+  }
+  .exclude-title {
+    font-size: 0.72rem;
+    color: #888;
+    margin-bottom: 8px;
+  }
+  .exclude-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .exclude-btn {
+    border: 1px solid #d8d8d8;
+    background: #fff;
+    color: #666;
+    font-size: 0.72rem;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .exclude-btn.active {
+    background: #333;
+    color: #fff;
+    border-color: #333;
+    font-weight: 600;
+  }
+  #previewModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    max-width: 92vw;
+    max-height: 90vh;
+    overflow: auto;
+    text-align: center;
+  }
+  .modal-box img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #eee;
+    border-radius: 6px;
+  }
+  .modal-tip {
+    font-size: 0.8rem;
+    color: #555;
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>EXO 엓페스 취향표</h1>
+  <div class="subtitle">세로: 공 / 가로: 수 · 이름 클릭 시 줄 전체 선택</div>
+
+  <div class="legend" id="legend"></div>
+
+  <div class="table-wrap">
+    <table id="chart"></table>
+  </div>
+
+  <div class="actions">
+    <button class="action-btn" onclick="saveAsImage()">이미지로 저장하기</button>
+    <button class="action-btn secondary" onclick="resetAll()">전체 초기화</button>
+  </div>
+
+  <div class="exclude-section">
+    <div class="exclude-title">제외 옵션 (중복 선택 가능)</div>
+    <div class="exclude-list" id="excludeList"></div>
+  </div>
+</div>
+
+<div id="previewModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box">
+    <img id="previewImg" alt="취향표 이미지">
+    <div class="modal-tip">이미지를 길게 눌러 저장하거나 아래 닫기를 누르세요.</div>
+    <button class="action-btn secondary" onclick="closeModal()">닫기</button>
+  </div>
+</div>
+
+<script>
+const ALL_MEMBERS = [
+  { id: "xiumin", name: "시우민" },
+  { id: "luhan", name: "루한" },
+  { id: "kris", name: "크리스" },
+  { id: "suho", name: "수호" },
+  { id: "lay", name: "레이" },
+  { id: "baekhyun", name: "백현" },
+  { id: "chen", name: "첸" },
+  { id: "chanyeol", name: "찬열" },
+  { id: "do", name: "디오" },
+  { id: "tao", name: "타오" },
+  { id: "kai", name: "카이" },
+  { id: "sehun", name: "세훈" }
+];
+
+const CP_MAP = {
+  xiumin: {
+    xiumin: "슈슈", luhan: "슈루", kris: "슈클", suho: "슈준", lay: "슈레",
+    baekhyun: "슈백", chen: "슈첸", chanyeol: "슈찬", do: "슈디", tao: "슈타",
+    kai: "슈종", sehun: "슈세"
+  },
+  luhan: {
+    xiumin: "루슈", luhan: "루루", kris: "루클", suho: "루준", lay: "루레",
+    baekhyun: "루백", chen: "루첸", chanyeol: "루찬", do: "루디", tao: "루타",
+    kai: "루종", sehun: "루세"
+  },
+  kris: {
+    xiumin: "클슈", luhan: "클루", kris: "클클", suho: "클준", lay: "클레",
+    baekhyun: "클백", chen: "클첸", chanyeol: "클찬", do: "클디", tao: "클타",
+    kai: "클종", sehun: "클세"
+  },
+  suho: {
+    xiumin: "면슈", luhan: "면루", kris: "면클", suho: "면면", lay: "면레",
+    baekhyun: "준백", chen: "준첸", chanyeol: "준열", do: "면도", tao: "면타",
+    kai: "준종", sehun: "준세"
+  },
+  lay: {
+    xiumin: "레슈", luhan: "레루", kris: "레클", suho: "레준", lay: "레레",
+    baekhyun: "레백", chen: "레첸", chanyeol: "레찬", do: "레디", tao: "레타",
+    kai: "레종", sehun: "레세"
+  },
+  baekhyun: {
+    xiumin: "백슈", luhan: "백루", kris: "백클", suho: "백면", lay: "백레",
+    baekhyun: "백백", chen: "백첸", chanyeol: "백열", do: "백도", tao: "백타",
+    kai: "백종", sehun: "백세"
+  },
+  chen: {
+    xiumin: "첸슈", luhan: "첸루", kris: "첸클", suho: "첸준", lay: "첸레",
+    baekhyun: "첸백", chen: "첸첸", chanyeol: "첸찬", do: "첸디", tao: "첸타",
+    kai: "첸종", sehun: "첸세"
+  },
+  chanyeol: {
+    xiumin: "찬슈", luhan: "찬루", kris: "찬클", suho: "찬준", lay: "찬레",
+    baekhyun: "찬백", chen: "찬첸", chanyeol: "찬찬", do: "찬디", tao: "찬타",
+    kai: "찬종", sehun: "찬세"
+  },
+  do: {
+    xiumin: "됴슈", luhan: "됴루", kris: "됴클", suho: "됴준", lay: "됴레",
+    baekhyun: "오백", chen: "됴첸", chanyeol: "도열", do: "됴됴", tao: "됴타",
+    kai: "경종", sehun: "디세"
+  },
+  tao: {
+    xiumin: "타슈", luhan: "타루", kris: "타클", suho: "타준", lay: "타레",
+    baekhyun: "타백", chen: "타첸", chanyeol: "타찬", do: "타도", tao: "타타",
+    kai: "타종", sehun: "타세"
+  },
+  kai: {
+    xiumin: "카슈", luhan: "카루", kris: "카클", suho: "카준", lay: "카레",
+    baekhyun: "카백", chen: "카첸", chanyeol: "카찬", do: "카디", tao: "카타",
+    kai: "카카", sehun: "카세"
+  },
+  sehun: {
+    xiumin: "세슈", luhan: "세루", kris: "세클", suho: "세준", lay: "세레",
+    baekhyun: "세백", chen: "세첸", chanyeol: "세찬", do: "세디", tao: "세타",
+    kai: "세종", sehun: "세세"
+  }
+};
+
+const LEVELS = [
+  { id: "otp", name: "최애", color: "#f6a5a5" },
+  { id: "like", name: "호감", color: "#fad1a6" },
+  { id: "normal", name: "보통", color: "#f9eb9f" },
+  { id: "dislike", name: "불호", color: "#b6d8f2" },
+  { id: "mine", name: "지뢰", color: "#c5c9d1" },
+  { id: "erase", name: "지우기", color: "#ffffff" }
+];
+
+const EXCLUDE_OPTIONS = [
+  { id: "kris", label: "크리스 제외", members: ["kris"] },
+  { id: "ot9", label: "루한·타오·크리스 제외", members: ["luhan", "tao", "kris"] },
+  { id: "cbx", label: "첸백시 제외", members: ["chen", "baekhyun", "xiumin"] },
+  { id: "chen", label: "첸 제외", members: ["chen"] },
+  { id: "lay", label: "레이 제외", members: ["lay"] },
+  { id: "self", label: "자공자수 제외", isSelf: true }
+];
+
+let selectedLevel = LEVELS[0];
+let activeExcludes = new Set();
+let cellStates = {};
+
+function init() {
+  renderLegend();
+  renderExcludes();
+  renderTable();
+}
+
+function renderLegend() {
+  const el = document.getElementById("legend");
+  el.innerHTML = "";
+  LEVELS.forEach(lv => {
+    const btn = document.createElement("button");
+    btn.className = "legend-btn" + (selectedLevel.id === lv.id ? " active" : "");
+    btn.innerHTML = `<span class="swatch" style="background:${lv.color}"></span>${lv.name}`;
+    btn.onclick = () => {
+      selectedLevel = lv;
+      renderLegend();
+    };
+    el.appendChild(btn);
+  });
+}
+
+function renderExcludes() {
+  const el = document.getElementById("excludeList");
+  el.innerHTML = "";
+  EXCLUDE_OPTIONS.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "exclude-btn" + (activeExcludes.has(opt.id) ? " active" : "");
+    btn.textContent = opt.label;
+    btn.onclick = () => {
+      if (activeExcludes.has(opt.id)) {
+        activeExcludes.delete(opt.id);
+      } else {
+        activeExcludes.add(opt.id);
+      }
+      renderExcludes();
+      renderTable();
+    };
+    el.appendChild(btn);
+  });
+}
+
+function getVisibleMembers() {
+  const hiddenIds = new Set();
+  EXCLUDE_OPTIONS.forEach(opt => {
+    if (!opt.isSelf && activeExcludes.has(opt.id)) {
+      opt.members.forEach(m => hiddenIds.add(m));
+    }
+  });
+  return ALL_MEMBERS.filter(m => !hiddenIds.has(m.id));
+}
+
+function renderTable() {
+  const table = document.getElementById("chart");
+  table.innerHTML = "";
+  const members = getVisibleMembers();
+  const hideSelf = activeExcludes.has("self");
+
+  const thead = document.createElement("tr");
+  const corner = document.createElement("th");
+  corner.className = "corner";
+  corner.textContent = "공 \ 수";
+  thead.appendChild(corner);
+
+  members.forEach(colM => {
+    const th = document.createElement("th");
+    th.textContent = colM.name;
+    th.onclick = () => fillColumn(colM.id, members, hideSelf);
+    thead.appendChild(th);
+  });
+  table.appendChild(thead);
+
+  members.forEach(rowM => {
+    const tr = document.createElement("tr");
+    const rowTh = document.createElement("th");
+    rowTh.textContent = rowM.name;
+    rowTh.onclick = () => fillRow(rowM.id, members, hideSelf);
+    tr.appendChild(rowTh);
+
+    members.forEach(colM => {
+      const td = document.createElement("td");
+      const key = `${rowM.id}_${colM.id}`;
+      const isSelf = rowM.id === colM.id;
+
+      if (isSelf && hideSelf) {
+        td.className = "disabled";
+      } else {
+        td.className = "cell";
+        td.textContent = CP_MAP[rowM.id][colM.id] || "";
+        td.style.backgroundColor = cellStates[key] || "#ffffff";
+        td.onclick = () => {
+          if (selectedLevel.id === "erase" || cellStates[key] === selectedLevel.color) {
+            delete cellStates[key];
+          } else {
+            cellStates[key] = selectedLevel.color;
+          }
+          renderTable();
+        };
+      }
+      tr.appendChild(td);
+    });
+    table.appendChild(tr);
+  });
+}
+
+function fillRow(rowId, members, hideSelf) {
+  members.forEach(colM => {
+    if (rowId === colM.id && hideSelf) return;
+    const key = `${rowId}_${colM.id}`;
+    if (selectedLevel.id === "erase") {
+      delete cellStates[key];
+    } else {
+      cellStates[key] = selectedLevel.color;
+    }
+  });
+  renderTable();
+}
+
+function fillColumn(colId, members, hideSelf) {
+  members.forEach(rowM => {
+    if (rowM.id === colId && hideSelf) return;
+    const key = `${rowM.id}_${colId}`;
+    if (selectedLevel.id === "erase") {
+      delete cellStates[key];
+    } else {
+      cellStates[key] = selectedLevel.color;
+    }
+  });
+  renderTable();
+}
+
+function resetAll() {
+  cellStates = {};
+  renderTable();
+}
+
+function saveAsImage() {
+  const members = getVisibleMembers();
+  const hideSelf = activeExcludes.has("self");
+  const n = members.length;
+
+  const cellW = 68;
+  const cellH = 44;
+  const headerW = 76;
+  const headerH = 46;
+  const padX = 32;
+  const topArea = 105;
+  const bottomPad = 28;
+
+  const tableW = headerW + n * cellW;
+  const tableH = headerH + n * cellH;
+  const width = Math.max(540, tableW + padX * 2);
+  const height = topArea + tableH + bottomPad;
+  const offsetX = (width - tableW) / 2;
+
+  const dpr = 2;
+  const canvas = document.createElement("canvas");
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.fillStyle = "#222222";
+  ctx.font = "bold 20px -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("EXO 엓페스 취향표", width / 2, 34);
+
+  const visibleLevels = LEVELS.filter(l => l.id !== "erase");
+  ctx.font = "13px -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+  let legendTotalW = 0;
+  visibleLevels.forEach(lv => {
+    legendTotalW += 22 + ctx.measureText(lv.name).width + 18;
+  });
+  legendTotalW -= 18;
+
+  let lx = (width - legendTotalW) / 2;
+  const ly = 72;
+  visibleLevels.forEach(lv => {
+    ctx.fillStyle = lv.color;
+    ctx.beginPath();
+    ctx.arc(lx + 7, ly, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,0.18)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = "#333333";
+    ctx.textAlign = "left";
+    ctx.fillText(lv.name, lx + 20, ly);
+    lx += 20 + ctx.measureText(lv.name).width + 18;
+  });
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  // Corner
+  ctx.fillStyle = "#f5f6f8";
+  ctx.fillRect(offsetX, topArea, headerW, headerH);
+  ctx.strokeStyle = "#e2e2e2";
+  ctx.strokeRect(offsetX, topArea, headerW, headerH);
+  ctx.fillStyle = "#888888";
+  ctx.font = "11px sans-serif";
+  ctx.fillText("공 \ 수", offsetX + headerW / 2, topArea + headerH / 2);
+
+  // Top headers
+  members.forEach((m, c) => {
+    const x = offsetX + headerW + c * cellW;
+    ctx.fillStyle = "#f5f6f8";
+    ctx.fillRect(x, topArea, cellW, headerH);
+    ctx.strokeStyle = "#e2e2e2";
+    ctx.strokeRect(x, topArea, cellW, headerH);
+    ctx.fillStyle = "#222222";
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillText(m.name, x + cellW / 2, topArea + headerH / 2);
+  });
+
+  // Rows
+  members.forEach((rowM, r) => {
+    const y = topArea + headerH + r * cellH;
+    ctx.fillStyle = "#f5f6f8";
+    ctx.fillRect(offsetX, y, headerW, cellH);
+    ctx.strokeStyle = "#e2e2e2";
+    ctx.strokeRect(offsetX, y, headerW, cellH);
+    ctx.fillStyle = "#222222";
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillText(rowM.name, offsetX + headerW / 2, y + cellH / 2);
+
+    members.forEach((colM, c) => {
+      const x = offsetX + headerW + c * cellW;
+      const isSelf = rowM.id === colM.id;
+      const key = `${rowM.id}_${colM.id}`;
+
+      if (isSelf && hideSelf) {
+        ctx.fillStyle = "#f1f2f4";
+        ctx.fillRect(x, y, cellW, cellH);
+        ctx.strokeStyle = "#e2e2e2";
+        ctx.strokeRect(x, y, cellW, cellH);
+      } else {
+        ctx.fillStyle = cellStates[key] || "#ffffff";
+        ctx.fillRect(x, y, cellW, cellH);
+        ctx.strokeStyle = "#e2e2e2";
+        ctx.strokeRect(x, y, cellW, cellH);
+        ctx.fillStyle = "#333333";
+        ctx.font = "13px sans-serif";
+        ctx.fillText(CP_MAP[rowM.id][colM.id] || "", x + cellW / 2, y + cellH / 2);
+      }
+    });
+  });
+
+  const dataUrl = canvas.toDataURL("image/png");
+  const link = document.createElement("a");
+  link.download = "EXO_rps_chart.png";
+  link.href = dataUrl;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  document.getElementById("previewImg").src = dataUrl;
+  document.getElementById("previewModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("previewModal").style.display = "none";
+}
+
+init();
+</script>
+</body>
+</html>
