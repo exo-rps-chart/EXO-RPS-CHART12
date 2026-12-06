@@ -7,87 +7,76 @@
 <style>
   * { box-sizing: border-box; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
     background: #fafafa;
-    color: #222;
-    margin: 0;
-    padding: 20px 12px 40px;
+    color: #333;
     text-align: center;
-  }
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
+    padding: 20px 12px 40px;
+    margin: 0;
   }
   h1 {
     font-size: 1.35rem;
-    font-weight: 800;
     margin: 0 0 6px;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
-  .subtitle {
+  .sub-guide {
     font-size: 0.8rem;
-    color: #666;
-    margin-bottom: 14px;
+    color: #777;
+    margin-bottom: 16px;
   }
   .legend {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 14px;
+    gap: 7px;
+    margin: 0 auto 16px;
+    max-width: 720px;
   }
   .legend-btn {
+    border: 1px solid #d8d8d8;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    color: #333;
+    transition: transform 0.1s, box-shadow 0.1s;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    border: 1.5px solid #ddd;
-    background: #fff;
-    padding: 5px 11px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    cursor: pointer;
-    color: #333;
-    transition: all 0.12s;
+    gap: 5px;
   }
   .legend-btn.active {
-    border-color: #222;
+    border: 2px solid #333;
     font-weight: 700;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
-  }
-  .swatch {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    border: 1px solid rgba(0,0,0,0.12);
-    display: inline-block;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
   }
   .table-wrap {
     overflow-x: auto;
+    max-width: 100%;
+    margin: 0 auto;
     background: #fff;
     border-radius: 10px;
-    border: 1px solid #e5e5e5;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-    margin: 0 auto;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    display: inline-block;
   }
   table {
     border-collapse: collapse;
     margin: 0 auto;
-    width: 100%;
-    min-width: 560px;
   }
   th, td {
-    border: 1px solid #ececec;
+    border: 1px solid #e6e6e6;
+    width: 48px;
     min-width: 48px;
-    height: 40px;
-    padding: 2px 4px;
+    height: 38px;
     font-size: 0.78rem;
     user-select: none;
+    padding: 2px;
     text-align: center;
   }
   th {
     background: #f5f6f8;
-    font-weight: 700;
-    color: #222;
+    font-weight: 600;
+    color: #444;
     cursor: pointer;
   }
   th:hover {
@@ -95,76 +84,76 @@
   }
   th.corner {
     cursor: default;
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     color: #888;
-    font-weight: 500;
-  }
-  th.corner:hover {
     background: #f5f6f8;
   }
   td.cell {
     cursor: pointer;
-    color: #333;
-    font-weight: 500;
     transition: background-color 0.1s;
+    color: #3a3a3a;
+    font-weight: 500;
+  }
+  td.cell.dark-text {
+    color: #fff;
   }
   td.disabled {
-    background: #f1f2f4 !important;
+    background: #efefef;
     cursor: default;
-    color: transparent;
   }
-  .actions {
-    margin-top: 14px;
+  .controls {
+    margin-top: 16px;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
   }
-  .action-btn {
-    border: none;
-    border-radius: 8px;
+  button.action {
     padding: 9px 16px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    background: #222;
+    border: none;
+    border-radius: 7px;
+    background: #444;
     color: #fff;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
   }
-  .action-btn.secondary {
+  button.action.secondary {
     background: #e9ecef;
-    color: #333;
+    color: #444;
   }
-  .exclude-section {
-    margin-top: 22px;
-    padding-top: 14px;
-    border-top: 1px dashed #e0e0e0;
+  .filter-section {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid #ececec;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
   }
-  .exclude-title {
+  .filter-label {
     font-size: 0.72rem;
-    color: #888;
+    color: #999;
     margin-bottom: 8px;
   }
-  .exclude-list {
+  .filter-btns {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 6px;
   }
-  .exclude-btn {
-    border: 1px solid #d8d8d8;
+  .filter-btn {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 14px;
+    border: 1px solid #ddd;
     background: #fff;
     color: #666;
-    font-size: 0.72rem;
-    padding: 4px 9px;
-    border-radius: 6px;
     cursor: pointer;
-    transition: all 0.12s;
   }
-  .exclude-btn.active {
-    background: #333;
+  .filter-btn.active {
+    background: #555;
     color: #fff;
-    border-color: #333;
-    font-weight: 600;
+    border-color: #555;
   }
   #previewModal {
     display: none;
@@ -178,9 +167,9 @@
   }
   .modal-box {
     background: #fff;
-    border-radius: 12px;
     padding: 16px;
-    max-width: 92vw;
+    border-radius: 12px;
+    max-width: 95vw;
     max-height: 90vh;
     overflow: auto;
     text-align: center;
@@ -189,415 +178,390 @@
     max-width: 100%;
     height: auto;
     border: 1px solid #eee;
-    border-radius: 6px;
+    margin-bottom: 10px;
   }
   .modal-tip {
     font-size: 0.8rem;
-    color: #555;
-    margin: 10px 0;
+    color: #666;
+    margin-bottom: 10px;
   }
 </style>
 </head>
 <body>
-<div class="container">
-  <h1>EXO 엓페스 취향표</h1>
-  <div class="subtitle">세로: 공 / 가로: 수 · 이름 클릭 시 줄 전체 선택</div>
 
-  <div class="legend" id="legend"></div>
+<h1>EXO 엓페스 취향표</h1>
+<div class="sub-guide">세로: 공 / 가로: 수 · 이름 클릭 시 해당 줄 전체 선택</div>
 
-  <div class="table-wrap">
-    <table id="chart"></table>
-  </div>
+<div class="legend" id="legend"></div>
 
-  <div class="actions">
-    <button class="action-btn" onclick="saveAsImage()">이미지로 저장하기</button>
-    <button class="action-btn secondary" onclick="resetAll()">전체 초기화</button>
-  </div>
+<div class="table-wrap">
+  <table id="chart"></table>
+</div>
 
-  <div class="exclude-section">
-    <div class="exclude-title">제외 옵션 (중복 선택 가능)</div>
-    <div class="exclude-list" id="excludeList"></div>
-  </div>
+<div class="controls">
+  <button class="action" onclick="saveAsImage()">이미지로 저장하기</button>
+  <button class="action secondary" onclick="resetChart()">전체 초기화</button>
+</div>
+
+<div class="filter-section">
+  <div class="filter-label">멤버 및 조합 제외 (중복 선택 가능)</div>
+  <div class="filter-btns" id="filterBtns"></div>
 </div>
 
 <div id="previewModal" onclick="if(event.target===this) closeModal()">
   <div class="modal-box">
-    <img id="previewImg" alt="취향표 이미지">
-    <div class="modal-tip">이미지를 길게 눌러 저장하거나 아래 닫기를 누르세요.</div>
-    <button class="action-btn secondary" onclick="closeModal()">닫기</button>
+    <div class="modal-tip">이미지가 자동 다운로드되지 않으면 아래 이미지를 길게 눌러 저장하세요.</div>
+    <img id="previewImg" alt="EXO 취향표">
+    <br>
+    <button class="action secondary" onclick="closeModal()">닫기</button>
   </div>
 </div>
 
 <script>
-const ALL_MEMBERS = [
-  { id: "xiumin", name: "시우민" },
-  { id: "luhan", name: "루한" },
-  { id: "kris", name: "크리스" },
-  { id: "suho", name: "수호" },
-  { id: "lay", name: "레이" },
-  { id: "baekhyun", name: "백현" },
-  { id: "chen", name: "첸" },
-  { id: "chanyeol", name: "찬열" },
-  { id: "do", name: "디오" },
-  { id: "tao", name: "타오" },
-  { id: "kai", name: "카이" },
-  { id: "sehun", name: "세훈" }
-];
+  const allMembers = ["시우민", "루한", "크리스", "수호", "레이", "백현", "첸", "찬열", "디오", "타오", "카이", "세훈"];
 
-const CP_MAP = {
-  xiumin: {
-    xiumin: "슈슈", luhan: "슈루", kris: "슈클", suho: "슈준", lay: "슈레",
-    baekhyun: "슈백", chen: "슈첸", chanyeol: "슈찬", do: "슈디", tao: "슈타",
-    kai: "슈종", sehun: "슈세"
-  },
-  luhan: {
-    xiumin: "루슈", luhan: "루루", kris: "루클", suho: "루준", lay: "루레",
-    baekhyun: "루백", chen: "루첸", chanyeol: "루찬", do: "루디", tao: "루타",
-    kai: "루종", sehun: "루세"
-  },
-  kris: {
-    xiumin: "클슈", luhan: "클루", kris: "클클", suho: "클준", lay: "클레",
-    baekhyun: "클백", chen: "클첸", chanyeol: "클찬", do: "클디", tao: "클타",
-    kai: "클종", sehun: "클세"
-  },
-  suho: {
-    xiumin: "면슈", luhan: "면루", kris: "면클", suho: "면면", lay: "면레",
-    baekhyun: "준백", chen: "준첸", chanyeol: "준열", do: "면도", tao: "면타",
-    kai: "준종", sehun: "준세"
-  },
-  lay: {
-    xiumin: "레슈", luhan: "레루", kris: "레클", suho: "레준", lay: "레레",
-    baekhyun: "레백", chen: "레첸", chanyeol: "레찬", do: "레디", tao: "레타",
-    kai: "레종", sehun: "레세"
-  },
-  baekhyun: {
-    xiumin: "백슈", luhan: "백루", kris: "백클", suho: "백면", lay: "백레",
-    baekhyun: "백백", chen: "백첸", chanyeol: "백열", do: "백도", tao: "백타",
-    kai: "백종", sehun: "백세"
-  },
-  chen: {
-    xiumin: "첸슈", luhan: "첸루", kris: "첸클", suho: "첸준", lay: "첸레",
-    baekhyun: "첸백", chen: "첸첸", chanyeol: "첸찬", do: "첸디", tao: "첸타",
-    kai: "첸종", sehun: "첸세"
-  },
-  chanyeol: {
-    xiumin: "찬슈", luhan: "찬루", kris: "찬클", suho: "찬준", lay: "찬레",
-    baekhyun: "찬백", chen: "찬첸", chanyeol: "찬찬", do: "찬디", tao: "찬타",
-    kai: "찬종", sehun: "찬세"
-  },
-  do: {
-    xiumin: "됴슈", luhan: "됴루", kris: "됴클", suho: "됴준", lay: "됴레",
-    baekhyun: "오백", chen: "됴첸", chanyeol: "도열", do: "됴됴", tao: "됴타",
-    kai: "경종", sehun: "디세"
-  },
-  tao: {
-    xiumin: "타슈", luhan: "타루", kris: "타클", suho: "타준", lay: "타레",
-    baekhyun: "타백", chen: "타첸", chanyeol: "타찬", do: "타도", tao: "타타",
-    kai: "타종", sehun: "타세"
-  },
-  kai: {
-    xiumin: "카슈", luhan: "카루", kris: "카클", suho: "카준", lay: "카레",
-    baekhyun: "카백", chen: "카첸", chanyeol: "카찬", do: "카디", tao: "카타",
-    kai: "카카", sehun: "카세"
-  },
-  sehun: {
-    xiumin: "세슈", luhan: "세루", kris: "세클", suho: "세준", lay: "세레",
-    baekhyun: "세백", chen: "세첸", chanyeol: "세찬", do: "세디", tao: "세타",
-    kai: "세종", sehun: "세세"
-  }
-};
+  const cpMap = {
+    "시우민": {
+      "시우민": "슈슈", "루한": "슈루", "크리스": "슈클", "수호": "슈준", "레이": "슈레", "백현": "슈백",
+      "첸": "슈첸", "찬열": "슈찬", "디오": "슈디", "타오": "슈타", "카이": "슈종", "세훈": "민세"
+    },
+    "루한": {
+      "시우민": "루민", "루한": "루루", "크리스": "루클", "수호": "루준", "레이": "루레", "백현": "루백",
+      "첸": "루첸", "찬열": "루찬", "디오": "루디", "타오": "루타", "카이": "루종", "세훈": "루세"
+    },
+    "크리스": {
+      "시우민": "클슈", "루한": "클루", "크리스": "클클", "수호": "클준", "레이": "클레", "백현": "클백",
+      "첸": "클첸", "찬열": "클찬", "디오": "클디", "타오": "클타", "카이": "클종", "세훈": "클세"
+    },
+    "수호": {
+      "시우민": "면슈", "루한": "면루", "크리스": "면클", "수호": "면면", "레이": "면레", "백현": "준백",
+      "첸": "면첸", "찬열": "준열", "디오": "면도", "타오": "면타", "카이": "준종", "세훈": "준세"
+    },
+    "레이": {
+      "시우민": "레슈", "루한": "레루", "크리스": "레클", "수호": "레준", "레이": "레레", "백현": "레백",
+      "첸": "레첸", "찬열": "레찬", "디오": "레디", "타오": "레타", "카이": "레종", "세훈": "레세"
+    },
+    "백현": {
+      "시우민": "백슈", "루한": "백루", "크리스": "백클", "수호": "백면", "레이": "백레", "백현": "백백",
+      "첸": "백첸", "찬열": "백열", "디오": "백도", "타오": "백타", "카이": "백종", "세훈": "백세"
+    },
+    "첸": {
+      "시우민": "첸슈", "루한": "첸루", "크리스": "첸클", "수호": "첸준", "레이": "첸레", "백현": "첸백",
+      "첸": "첸첸", "찬열": "첸찬", "디오": "첸디", "타오": "첸타", "카이": "첸종", "세훈": "첸세"
+    },
+    "찬열": {
+      "시우민": "찬슈", "루한": "찬루", "크리스": "찬클", "수호": "찬준", "레이": "찬레", "백현": "찬백",
+      "첸": "찬첸", "찬열": "찬찬", "디오": "찬디", "타오": "찬타", "카이": "찬종", "세훈": "찬세"
+    },
+    "디오": {
+      "시우민": "됴슈", "루한": "됴루", "크리스": "됴클", "수호": "됴준", "레이": "됴레", "백현": "오백",
+      "첸": "됴첸", "찬열": "도열", "디오": "됴됴", "타오": "됴타", "카이": "경종", "세훈": "디세"
+    },
+    "타오": {
+      "시우민": "타슈", "루한": "타루", "크리스": "타클", "수호": "타준", "레이": "타레", "백현": "타백",
+      "첸": "타첸", "찬열": "타찬", "디오": "타도", "타오": "타타", "카이": "타종", "세훈": "타세"
+    },
+    "카이": {
+      "시우민": "카슈", "루한": "카루", "크리스": "카클", "수호": "카준", "레이": "카레", "백현": "카백",
+      "첸": "카첸", "찬열": "카찬", "디오": "카디", "타오": "카타", "카이": "카카", "세훈": "카세"
+    },
+    "세훈": {
+      "시우민": "세슈", "루한": "세루", "크리스": "세클", "수호": "세준", "레이": "세레", "백현": "세백",
+      "첸": "세첸", "찬열": "세찬", "디오": "세디", "타오": "세타", "카이": "세종", "세훈": "세세"
+    }
+  };
 
-const LEVELS = [
-  { id: "otp", name: "최애", color: "#f6a5a5" },
-  { id: "like", name: "호감", color: "#fad1a6" },
-  { id: "normal", name: "보통", color: "#f9eb9f" },
-  { id: "dislike", name: "불호", color: "#b6d8f2" },
-  { id: "mine", name: "지뢰", color: "#c5c9d1" },
-  { id: "erase", name: "지우기", color: "#ffffff" }
-];
+  // 저채도 파스텔 톤 호감도 설정
+  const levels = [
+    { id: "otp", name: "OTP", color: "#F7C6D4", textDark: false },
+    { id: "love", name: "좋아함", color: "#F2A8A8", textDark: false },
+    { id: "like", name: "호감", color: "#F9E7A8", textDark: false },
+    { id: "ok", name: "가능", color: "#C5E4C8", textDark: false },
+    { id: "none", name: "생각없음", color: "#FFFFFF", textDark: false },
+    { id: "dislike", name: "별로", color: "#BFD7EA", textDark: false },
+    { id: "notp", name: "지뢰", color: "#7E8287", textDark: true }
+  ];
 
-const EXCLUDE_OPTIONS = [
-  { id: "kris", label: "크리스 제외", members: ["kris"] },
-  { id: "ot9", label: "루한·타오·크리스 제외", members: ["luhan", "tao", "kris"] },
-  { id: "cbx", label: "첸백시 제외", members: ["chen", "baekhyun", "xiumin"] },
-  { id: "chen", label: "첸 제외", members: ["chen"] },
-  { id: "lay", label: "레이 제외", members: ["lay"] },
-  { id: "self", label: "자공자수 제외", isSelf: true }
-];
+  const filterOptions = [
+    { id: "no_kris", label: "크리스 제외", members: ["크리스"] },
+    { id: "no_china3", label: "루한·타오·크리스 제외", members: ["루한", "타오", "크리스"] },
+    { id: "no_cbx", label: "첸백시 제외", members: ["첸", "백현", "시우민"] },
+    { id: "no_chen", label: "첸 제외", members: ["첸"] },
+    { id: "no_lay", label: "레이 제외", members: ["레이"] },
+    { id: "no_self", label: "자공자수 제외", members: [] }
+  ];
 
-let selectedLevel = LEVELS[0];
-let activeExcludes = new Set();
-let cellStates = {};
+  let selectedLevel = levels[0];
+  let activeFilters = new Set();
+  const cellStates = {}; // key: "공_수" -> levelId
 
-function init() {
-  renderLegend();
-  renderExcludes();
-  renderTable();
-}
-
-function renderLegend() {
-  const el = document.getElementById("legend");
-  el.innerHTML = "";
-  LEVELS.forEach(lv => {
+  // 범례 생성
+  const legendDiv = document.getElementById("legend");
+  levels.forEach((lv, idx) => {
     const btn = document.createElement("button");
-    btn.className = "legend-btn" + (selectedLevel.id === lv.id ? " active" : "");
-    btn.innerHTML = `<span class="swatch" style="background:${lv.color}"></span>${lv.name}`;
+    btn.className = "legend-btn" + (idx === 0 ? " active" : "");
+    btn.textContent = lv.name;
+    btn.style.backgroundColor = lv.color;
+    if (lv.textDark) btn.style.color = "#fff";
     btn.onclick = () => {
+      document.querySelectorAll(".legend-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
       selectedLevel = lv;
-      renderLegend();
     };
-    el.appendChild(btn);
+    legendDiv.appendChild(btn);
   });
-}
 
-function renderExcludes() {
-  const el = document.getElementById("excludeList");
-  el.innerHTML = "";
-  EXCLUDE_OPTIONS.forEach(opt => {
+  // 하단 제외 옵션 버튼 생성
+  const filterDiv = document.getElementById("filterBtns");
+  filterOptions.forEach(opt => {
     const btn = document.createElement("button");
-    btn.className = "exclude-btn" + (activeExcludes.has(opt.id) ? " active" : "");
+    btn.className = "filter-btn";
     btn.textContent = opt.label;
     btn.onclick = () => {
-      if (activeExcludes.has(opt.id)) {
-        activeExcludes.delete(opt.id);
+      if (activeFilters.has(opt.id)) {
+        activeFilters.delete(opt.id);
+        btn.classList.remove("active");
       } else {
-        activeExcludes.add(opt.id);
+        activeFilters.add(opt.id);
+        btn.classList.add("active");
       }
-      renderExcludes();
       renderTable();
     };
-    el.appendChild(btn);
+    filterDiv.appendChild(btn);
   });
-}
 
-function getVisibleMembers() {
-  const hiddenIds = new Set();
-  EXCLUDE_OPTIONS.forEach(opt => {
-    if (!opt.isSelf && activeExcludes.has(opt.id)) {
-      opt.members.forEach(m => hiddenIds.add(m));
-    }
-  });
-  return ALL_MEMBERS.filter(m => !hiddenIds.has(m.id));
-}
+  function getVisibleMembers() {
+    const excluded = new Set();
+    filterOptions.forEach(opt => {
+      if (activeFilters.has(opt.id)) {
+        opt.members.forEach(m => excluded.add(m));
+      }
+    });
+    return allMembers.filter(m => !excluded.has(m));
+  }
 
-function renderTable() {
-  const table = document.getElementById("chart");
-  table.innerHTML = "";
-  const members = getVisibleMembers();
-  const hideSelf = activeExcludes.has("self");
-
-  const thead = document.createElement("tr");
-  const corner = document.createElement("th");
-  corner.className = "corner";
-  corner.textContent = "공 \ 수";
-  thead.appendChild(corner);
-
-  members.forEach(colM => {
-    const th = document.createElement("th");
-    th.textContent = colM.name;
-    th.onclick = () => fillColumn(colM.id, members, hideSelf);
-    thead.appendChild(th);
-  });
-  table.appendChild(thead);
-
-  members.forEach(rowM => {
-    const tr = document.createElement("tr");
-    const rowTh = document.createElement("th");
-    rowTh.textContent = rowM.name;
-    rowTh.onclick = () => fillRow(rowM.id, members, hideSelf);
-    tr.appendChild(rowTh);
-
-    members.forEach(colM => {
-      const td = document.createElement("td");
-      const key = `${rowM.id}_${colM.id}`;
-      const isSelf = rowM.id === colM.id;
-
-      if (isSelf && hideSelf) {
-        td.className = "disabled";
+  function applyLevelToCell(top, bottom, td) {
+    const key = `${top}_${bottom}`;
+    if (cellStates[key] === selectedLevel.id) {
+      delete cellStates[key];
+      td.style.backgroundColor = "#FFFFFF";
+      td.classList.remove("dark-text");
+    } else {
+      if (selectedLevel.id === "none") {
+        delete cellStates[key];
       } else {
-        td.className = "cell";
-        td.textContent = CP_MAP[rowM.id][colM.id] || "";
-        td.style.backgroundColor = cellStates[key] || "#ffffff";
-        td.onclick = () => {
-          if (selectedLevel.id === "erase" || cellStates[key] === selectedLevel.color) {
+        cellStates[key] = selectedLevel.id;
+      }
+      td.style.backgroundColor = selectedLevel.color;
+      td.classList.toggle("dark-text", !!selectedLevel.textDark);
+    }
+  }
+
+  function renderTable() {
+    const members = getVisibleMembers();
+    const excludeSelf = activeFilters.has("no_self");
+    const table = document.getElementById("chart");
+    table.innerHTML = "";
+
+    const headerRow = document.createElement("tr");
+    const corner = document.createElement("th");
+    corner.className = "corner";
+    corner.textContent = "공 \ 수";
+    headerRow.appendChild(corner);
+
+    members.forEach(bottomMember => {
+      const th = document.createElement("th");
+      th.textContent = bottomMember;
+      th.title = `${bottomMember} 수 줄 전체 선택`;
+      th.onclick = () => {
+        members.forEach(topMember => {
+          if (excludeSelf && topMember === bottomMember) return;
+          const key = `${topMember}_${bottomMember}`;
+          if (selectedLevel.id === "none") {
             delete cellStates[key];
           } else {
-            cellStates[key] = selectedLevel.color;
+            cellStates[key] = selectedLevel.id;
           }
-          renderTable();
-        };
-      }
-      tr.appendChild(td);
+        });
+        renderTable();
+      };
+      headerRow.appendChild(th);
     });
-    table.appendChild(tr);
-  });
-}
+    table.appendChild(headerRow);
 
-function fillRow(rowId, members, hideSelf) {
-  members.forEach(colM => {
-    if (rowId === colM.id && hideSelf) return;
-    const key = `${rowId}_${colM.id}`;
-    if (selectedLevel.id === "erase") {
-      delete cellStates[key];
-    } else {
-      cellStates[key] = selectedLevel.color;
-    }
-  });
-  renderTable();
-}
+    members.forEach(topMember => {
+      const tr = document.createElement("tr");
+      const rowTh = document.createElement("th");
+      rowTh.textContent = topMember;
+      rowTh.title = `${topMember} 공 줄 전체 선택`;
+      rowTh.onclick = () => {
+        members.forEach(bottomMember => {
+          if (excludeSelf && topMember === bottomMember) return;
+          const key = `${topMember}_${bottomMember}`;
+          if (selectedLevel.id === "none") {
+            delete cellStates[key];
+          } else {
+            cellStates[key] = selectedLevel.id;
+          }
+        });
+        renderTable();
+      };
+      tr.appendChild(rowTh);
 
-function fillColumn(colId, members, hideSelf) {
-  members.forEach(rowM => {
-    if (rowM.id === colId && hideSelf) return;
-    const key = `${rowM.id}_${colId}`;
-    if (selectedLevel.id === "erase") {
-      delete cellStates[key];
-    } else {
-      cellStates[key] = selectedLevel.color;
-    }
-  });
-  renderTable();
-}
-
-function resetAll() {
-  cellStates = {};
-  renderTable();
-}
-
-function saveAsImage() {
-  const members = getVisibleMembers();
-  const hideSelf = activeExcludes.has("self");
-  const n = members.length;
-
-  const cellW = 68;
-  const cellH = 44;
-  const headerW = 76;
-  const headerH = 46;
-  const padX = 32;
-  const topArea = 105;
-  const bottomPad = 28;
-
-  const tableW = headerW + n * cellW;
-  const tableH = headerH + n * cellH;
-  const width = Math.max(540, tableW + padX * 2);
-  const height = topArea + tableH + bottomPad;
-  const offsetX = (width - tableW) / 2;
-
-  const dpr = 2;
-  const canvas = document.createElement("canvas");
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
-  const ctx = canvas.getContext("2d");
-  ctx.scale(dpr, dpr);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, width, height);
-
-  ctx.fillStyle = "#222222";
-  ctx.font = "bold 20px -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText("EXO 엓페스 취향표", width / 2, 34);
-
-  const visibleLevels = LEVELS.filter(l => l.id !== "erase");
-  ctx.font = "13px -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
-  let legendTotalW = 0;
-  visibleLevels.forEach(lv => {
-    legendTotalW += 22 + ctx.measureText(lv.name).width + 18;
-  });
-  legendTotalW -= 18;
-
-  let lx = (width - legendTotalW) / 2;
-  const ly = 72;
-  visibleLevels.forEach(lv => {
-    ctx.fillStyle = lv.color;
-    ctx.beginPath();
-    ctx.arc(lx + 7, ly, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(0,0,0,0.18)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    ctx.fillStyle = "#333333";
-    ctx.textAlign = "left";
-    ctx.fillText(lv.name, lx + 20, ly);
-    lx += 20 + ctx.measureText(lv.name).width + 18;
-  });
-
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-
-  // Corner
-  ctx.fillStyle = "#f5f6f8";
-  ctx.fillRect(offsetX, topArea, headerW, headerH);
-  ctx.strokeStyle = "#e2e2e2";
-  ctx.strokeRect(offsetX, topArea, headerW, headerH);
-  ctx.fillStyle = "#888888";
-  ctx.font = "11px sans-serif";
-  ctx.fillText("공 \ 수", offsetX + headerW / 2, topArea + headerH / 2);
-
-  // Top headers
-  members.forEach((m, c) => {
-    const x = offsetX + headerW + c * cellW;
-    ctx.fillStyle = "#f5f6f8";
-    ctx.fillRect(x, topArea, cellW, headerH);
-    ctx.strokeStyle = "#e2e2e2";
-    ctx.strokeRect(x, topArea, cellW, headerH);
-    ctx.fillStyle = "#222222";
-    ctx.font = "bold 13px sans-serif";
-    ctx.fillText(m.name, x + cellW / 2, topArea + headerH / 2);
-  });
-
-  // Rows
-  members.forEach((rowM, r) => {
-    const y = topArea + headerH + r * cellH;
-    ctx.fillStyle = "#f5f6f8";
-    ctx.fillRect(offsetX, y, headerW, cellH);
-    ctx.strokeStyle = "#e2e2e2";
-    ctx.strokeRect(offsetX, y, headerW, cellH);
-    ctx.fillStyle = "#222222";
-    ctx.font = "bold 13px sans-serif";
-    ctx.fillText(rowM.name, offsetX + headerW / 2, y + cellH / 2);
-
-    members.forEach((colM, c) => {
-      const x = offsetX + headerW + c * cellW;
-      const isSelf = rowM.id === colM.id;
-      const key = `${rowM.id}_${colM.id}`;
-
-      if (isSelf && hideSelf) {
-        ctx.fillStyle = "#f1f2f4";
-        ctx.fillRect(x, y, cellW, cellH);
-        ctx.strokeStyle = "#e2e2e2";
-        ctx.strokeRect(x, y, cellW, cellH);
-      } else {
-        ctx.fillStyle = cellStates[key] || "#ffffff";
-        ctx.fillRect(x, y, cellW, cellH);
-        ctx.strokeStyle = "#e2e2e2";
-        ctx.strokeRect(x, y, cellW, cellH);
-        ctx.fillStyle = "#333333";
-        ctx.font = "13px sans-serif";
-        ctx.fillText(CP_MAP[rowM.id][colM.id] || "", x + cellW / 2, y + cellH / 2);
-      }
+      members.forEach(bottomMember => {
+        const td = document.createElement("td");
+        if (excludeSelf && topMember === bottomMember) {
+          td.className = "disabled";
+        } else {
+          td.className = "cell";
+          td.textContent = cpMap[topMember][bottomMember];
+          const key = `${topMember}_${bottomMember}`;
+          const savedId = cellStates[key];
+          const lv = levels.find(l => l.id === savedId) || levels.find(l => l.id === "none");
+          td.style.backgroundColor = lv.color;
+          if (lv.textDark) td.classList.add("dark-text");
+          td.onclick = () => applyLevelToCell(topMember, bottomMember, td);
+        }
+        tr.appendChild(td);
+      });
+      table.appendChild(tr);
     });
-  });
+  }
 
-  const dataUrl = canvas.toDataURL("image/png");
-  const link = document.createElement("a");
-  link.download = "EXO_rps_chart.png";
-  link.href = dataUrl;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  function resetChart() {
+    Object.keys(cellStates).forEach(k => delete cellStates[k]);
+    renderTable();
+  }
 
-  document.getElementById("previewImg").src = dataUrl;
-  document.getElementById("previewModal").style.display = "flex";
-}
+  function saveAsImage() {
+    const members = getVisibleMembers();
+    const excludeSelf = activeFilters.has("no_self");
+    const scale = 2;
+    const cellW = 54;
+    const cellH = 42;
+    const headerW = 64;
+    const headerH = 44;
+    const padX = 28;
+    const titleH = 56;
+    const legendH = 54;
+    const footerH = 24;
 
-function closeModal() {
-  document.getElementById("previewModal").style.display = "none";
-}
+    const tableW = headerW + members.length * cellW;
+    const canvasW = Math.max(tableW + padX * 2, 460);
+    const tableStartX = (canvasW - tableW) / 2;
+    const tableH = headerH + members.length * cellH;
+    const canvasH = titleH + legendH + tableH + footerH + 20;
 
-init();
+    const canvas = document.createElement("canvas");
+    canvas.width = canvasW * scale;
+    canvas.height = canvasH * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, canvasW, canvasH);
+
+    // 제목
+    ctx.fillStyle = "#222222";
+    ctx.font = "bold 20px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("EXO 엓페스 취향표", canvasW / 2, 34);
+
+    // 범례 그리기
+    ctx.font = "12px sans-serif";
+    const itemWidths = levels.map(lv => ctx.measureText(lv.name).width + 32);
+    const totalLegendW = itemWidths.reduce((a, b) => a + b, 0) + (levels.length - 1) * 8;
+    let lx = (canvasW - totalLegendW) / 2;
+    const ly = titleH + 8;
+
+    levels.forEach((lv, i) => {
+      const w = itemWidths[i];
+      ctx.fillStyle = lv.color;
+      ctx.strokeStyle = "#CCCCCC";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(lx, ly, w, 26, 13);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = lv.textDark ? "#FFFFFF" : "#333333";
+      ctx.fillText(lv.name, lx + w / 2, ly + 13);
+      lx += w + 8;
+    });
+
+    const startY = titleH + legendH;
+
+    // 코너 셀
+    ctx.fillStyle = "#F5F6F8";
+    ctx.fillRect(tableStartX, startY, headerW, headerH);
+    ctx.strokeStyle = "#E0E0E0";
+    ctx.strokeRect(tableStartX, startY, headerW, headerH);
+    ctx.fillStyle = "#888888";
+    ctx.font = "11px sans-serif";
+    ctx.fillText("공 \ 수", tableStartX + headerW / 2, startY + headerH / 2);
+
+    // 상단 수 헤더
+    ctx.font = "bold 12px sans-serif";
+    members.forEach((m, cIdx) => {
+      const x = tableStartX + headerW + cIdx * cellW;
+      ctx.fillStyle = "#F5F6F8";
+      ctx.fillRect(x, startY, cellW, headerH);
+      ctx.strokeStyle = "#E0E0E0";
+      ctx.strokeRect(x, startY, cellW, headerH);
+      ctx.fillStyle = "#333333";
+      ctx.fillText(m, x + cellW / 2, startY + headerH / 2);
+    });
+
+    // 본문 행
+    members.forEach((topM, rIdx) => {
+      const y = startY + headerH + rIdx * cellH;
+      ctx.fillStyle = "#F5F6F8";
+      ctx.fillRect(tableStartX, y, headerW, cellH);
+      ctx.strokeStyle = "#E0E0E0";
+      ctx.strokeRect(tableStartX, y, headerW, cellH);
+      ctx.fillStyle = "#333333";
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText(topM, tableStartX + headerW / 2, y + cellH / 2);
+
+      members.forEach((bottomM, cIdx) => {
+        const x = tableStartX + headerW + cIdx * cellW;
+        if (excludeSelf && topM === bottomM) {
+          ctx.fillStyle = "#EFEFEF";
+          ctx.fillRect(x, y, cellW, cellH);
+          ctx.strokeStyle = "#E0E0E0";
+          ctx.strokeRect(x, y, cellW, cellH);
+        } else {
+          const key = `${topM}_${bottomM}`;
+          const savedId = cellStates[key];
+          const lv = levels.find(l => l.id === savedId) || levels.find(l => l.id === "none");
+          ctx.fillStyle = lv.color;
+          ctx.fillRect(x, y, cellW, cellH);
+          ctx.strokeStyle = "#E0E0E0";
+          ctx.strokeRect(x, y, cellW, cellH);
+
+          ctx.fillStyle = lv.textDark ? "#FFFFFF" : "#3A3A3A";
+          ctx.font = "12px sans-serif";
+          ctx.fillText(cpMap[topM][bottomM], x + cellW / 2, y + cellH / 2);
+        }
+      });
+    });
+
+    const dataUrl = canvas.toDataURL("image/png");
+    const link = document.createElement("a");
+    link.download = "EXO-RPS-chart.png";
+    link.href = dataUrl;
+    link.click();
+
+    document.getElementById("previewImg").src = dataUrl;
+    document.getElementById("previewModal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("previewModal").style.display = "none";
+  }
+
+  renderTable();
 </script>
 </body>
 </html>
